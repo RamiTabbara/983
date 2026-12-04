@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Electronics Lab</title>
+
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            margin: 20px auto;
+            max-width: 400px;
+            border-radius: 15px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #clock {
+            font-size: 32px;
+            color: #38bdf8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Electronics Lab</h1>
+    <p>My first live website!</p>
+
+    <div class="card">
+        <h2>Live Clock</h2>
+        <div id="clock"></div>
+    </div>
+
+    <div class="card">
+        <h2>Button Test</h2>
+        <p>Clicks: <span id="count">0</span></p>
+        <button onclick="increment()">Click Me</button>
+    </div>
+
+    <div class="card">
+        <h2>PWM Control Demo</h2>
+        <input type="range" min="0" max="100" value="50"
+               oninput="document.getElementById('pwm').innerText = this.value">
+        <p><span id="pwm">50</span>%</p>
+    </div>
+
+    <script>
+        let count = 0;
+
+        function increment() {
+            document.getElementById("count").innerText = ++count;
+        }
+
+        function updateClock() {
+            document.getElementById("clock").innerText =
+                new Date().toLocaleTimeString();
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+
+</body>
+</html>
